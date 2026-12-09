@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: dim_accounts
+    description: One row per account with pipeline, revenue and consumption rollups.
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+  - name: fct_pipeline_by_month
+    description: Pipeline, won revenue and win rate by month, region, segment and lead source.
+  - name: fct_consumption_monthly
+    description: Monthly credit consumption by region, segment and industry.
+  - name: fct_consumption_forecast
+    description: Actual monthly credits plus a 3-month linear trend forecast.
+  - name: fct_suspicious_logins
+    description: Security signal, user-days with failed-login bursts or multi-country sign-ins.
+  - name: dq_source_to_target
+    description: Row counts per table versus counts reported by the source.
+  - name: dq_usage_anomalies
+    description: Daily usage spikes flagged by rolling z-score.

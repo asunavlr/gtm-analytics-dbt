@@ -1,0 +1,5 @@
+table_name,expected_rows
+stg_crm_accounts,120
+stg_crm_opportunities,400
+stg_usage_daily,28607
+stg_login_events,6000

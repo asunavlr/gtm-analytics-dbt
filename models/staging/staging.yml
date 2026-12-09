@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: stg_crm_accounts
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: segment
+        tests: [{accepted_values: {arguments: {values: ['Enterprise','Mid-Market','SMB']}}}]
+  - name: stg_crm_opportunities
+    columns:
+      - name: opportunity_id
+        tests: [unique, not_null]
+      - name: account_id
+        tests: [not_null, {relationships: {arguments: {to: ref('stg_crm_accounts'), field: account_id}}}]
+      - name: amount_usd
+        tests: [not_null]
+  - name: stg_usage_daily
+    tests:
+      - dbt_utils_free_unique_combo: {arguments: {columns: [account_id, usage_date]}}
+    columns:
+      - name: account_id
+        tests: [{relationships: {arguments: {to: ref('stg_crm_accounts'), field: account_id}}}]
+  - name: stg_login_events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: outcome
+        tests: [{accepted_values: {arguments: {values: ['success','failure']}}}]
